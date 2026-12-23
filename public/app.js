@@ -58,7 +58,7 @@ function lines(list) {
 const tidy = v => v.replace(/\s+/g, ' ').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[^\x20-\x7e가-힣·~₩]/g, '').trim();
 function spaced(t, col, P) { // 한글 줄의 띄어쓰기는 이미지 속 실제 빈칸 자리에 넣는다
   if (!/[가-힣]/.test(t)) return t; const cs = [...t.replace(/ /g, '')], l = col.indexOf(1), r = col.lastIndexOf(1) + 1, gaps = []; if (l < 0) return t;
-  const wd = c => /[가-힣]/.test(c) ? 1 : /[.,'|:;!il]/.test(c) ? .35 : /[A-Z%~₩]/.test(c) ? .75 : .6, T = (r - l) / cs.reduce((v, c) => v + wd(c), 0) * .24;
+  const wd = c => /[가-힣]/.test(c) ? 1 : /[.,'|:;!il]/.test(c) ? .35 : /[A-Z%~₩]/.test(c) ? .75 : .6, T = (r - l) / cs.reduce((v, c) => v + wd(c), 0) * .32;
   for (let x = l, run = 0; x < r; x++) { if (!col[x]) run++; else { if (run > T) gaps.push([x - run, run]); run = 0; } }
   const em = (r - l - gaps.reduce((v, g) => v + g[1], 0)) / cs.reduce((v, c) => v + wd(c), 0); let out = '', x = l, k = 0;
   cs.forEach((c, i) => { out += c; x += wd(c) * em; if (k < gaps.length && i < cs.length - 1 && Math.abs(gaps[k][0] - x) <= Math.abs(gaps[k][0] - (x + wd(cs[i + 1]) * em))) { x = gaps[k][0] + gaps[k][1]; k++; out += ' '; } });
